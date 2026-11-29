@@ -12,7 +12,7 @@ requirement, square implementation), the brand neutrals and the Spectrum flow st
 a left-to-right intention-to-conclusion axis. Deleted and added nodes carry the
 editor's D and A cues; brand colors express spectrum position only.
 
-A fourth figure stands between the README's introduction and the small screenshots: the pictogram of the graph that runs from why to how, across the page width. Its background is transparent within the space a figure panel takes, with the ring's centre and the cards' text lines as openings, so it sits on the page itself. Its labels why and how are set at size 25 on the 960-wide canvas.
+A fourth figure stands between the README's introduction and the small screenshots: the pictogram of the graph that runs from why to how, across the page width. Its background is transparent, with the ring's centre and the cards' text lines as openings, so it sits on the page itself. The ring, the last squares, the band and both labels reach the left and right edges of the image, and the image keeps a figure panel's space above and below the drawing. Its labels why and how are set at size 25 on the 960-wide canvas.
 
 Each figure is a self-contained SVG pair for light and dark surfaces, selected with
 picture and prefers-color-scheme through absolute raw GitHub URLs that PyPI can also
