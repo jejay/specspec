@@ -3,6 +3,7 @@ id: YGhmCrA=
 type: requirement
 parents:
 - 1ev9uZo=
+- NGM_qoc=
 ---
 # Explain both spectra with outlined theme-paired README figures
 
@@ -10,6 +11,8 @@ Three README figures share one small planning graph with five levels and branche
 requirement, square implementation), the brand neutrals and the Spectrum flow stops as
 a left-to-right intention-to-conclusion axis. Deleted and added nodes carry the
 editor's D and A cues; brand colors express spectrum position only.
+
+A fourth figure stands between the README's introduction and the small screenshots: the pictogram of the graph that runs from why to how, across the page width on each theme's brand surface.
 
 Each figure is a self-contained SVG pair for light and dark surfaces, selected with
 picture and prefers-color-scheme through absolute raw GitHub URLs that PyPI can also
