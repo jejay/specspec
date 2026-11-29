@@ -15,7 +15,7 @@ sources:
 
 tools/readme_screenshots.cjs starts each editor in a disposable profile with a
 loopback DevTools port and writes docs/images/editor-vscode.png and
-docs/images/editor-desktop.png at twice the display resolution, each with a -small.png version at half of it. README.md shows the small versions under its introduction, linked to the section with the full ones. README.md embeds both
+docs/images/editor-desktop.png at twice the display resolution, each with a -small.png version at half of it. README.md shows the small versions in a centered row beneath the pictogram, linked to the section with the full ones. Widths of 50% and 48.4% of the page give the two the same height, and with the space between them the row is as wide as the pictogram, which README.md sets at 98.9%. README.md embeds both
 after the concept sections.
 
 VS Code runs the development extension on this repository with the default dark

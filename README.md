@@ -14,13 +14,16 @@ This enables you to
   * save tokens by having your agent easily understand the consequences of changing the specification.
 
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-dark.svg">
-  <img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-light.svg" alt="A small graph without text runs from a ring on the left through rounded cards to squares on the right, above a color band labeled why at its left end and how at its right end. Heavier lines trace one square back through its cards to the ring.">
-</picture>
-
-<a href="#what-you-work-with-the-graph-in-vs-code-and-in-a-desktop-app"><img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/editor-vscode-small.png" alt="The specspec graph in VS Code, seen from far above." height="190"></a>
-<a href="#what-you-work-with-the-graph-in-vs-code-and-in-a-desktop-app"><img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/editor-desktop-small.png" alt="The specspec desktop app comparing two revisions of a graph." height="190"></a>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-dark.svg">
+    <img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-light.svg" alt="A small graph without text runs from a ring on the left through rounded cards to squares on the right, above a color band labeled why at its left end and how at its right end. Heavier lines trace one square back through its cards to the ring." width="98.9%">
+  </picture>
+</p>
+<p align="center">
+  <a href="#what-you-work-with-the-graph-in-vs-code-and-in-a-desktop-app"><img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/editor-vscode-small.png" alt="The specspec graph in VS Code, seen from far above." width="50%"></a>
+  <a href="#what-you-work-with-the-graph-in-vs-code-and-in-a-desktop-app"><img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/editor-desktop-small.png" alt="The specspec desktop app comparing two revisions of a graph." width="48.4%"></a>
+</p>
 
 - [How specspec works](#how-specspec-works)
 - [Quick start](#quick-start)

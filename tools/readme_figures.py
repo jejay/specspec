@@ -23,6 +23,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from fontTools.pens.basePen import BasePen
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -228,6 +229,17 @@ class Face:
                 transform = (scale, 0, scale * slant, -scale, x + offset, baseline)
                 self.glyphs[name].draw(TransformPen(pen, transform))
         return "".join(pen.commands)
+
+    def ink(self, text: str, size: float, slant: float = 0.0) -> tuple[float, float]:
+        """The left and right edge of the outlines that path() draws for text at x = 0."""
+        scale = size / self.upm
+        pen = BoundsPen(self.glyphs)
+        for name, offset in self._advances(text, size):
+            if name is not None:
+                transform = (scale, 0, scale * slant, -scale, offset, 0)
+                self.glyphs[name].draw(TransformPen(pen, transform))
+        left, _, right, _ = pen.bounds
+        return left, right
 
     def _greedy(self, text: str, size: float, width: float) -> list[str]:
         lines: list[str] = []
@@ -662,19 +674,23 @@ def draw_planner(c: Canvas, root, nodes, links) -> None:
 
 # figures --------------------------------------------------------------------------
 
-WHY_HOW = dict(x=(112, 848), y=(54, 250), node=38, ring=8.5, thin=2.6, heavy=6)
+WHY_HOW = dict(y=(54, 250), node=38, ring=8.5, thin=2.6, heavy=6)
 
 
 def why_how(theme: dict, fonts: dict) -> str:
-    left, right, bar, baseline, size = 80, 880, 286, 325, 25
+    # The ring, the last squares, the band and both labels reach the canvas edges, so
+    # the figure lines up with what the README shows above and below it at its width.
+    width, bar, baseline, size = 960, 286, 325, 25
+    node = WHY_HOW["node"]
+    columns = (node / 2 + node / 10, width - node / 2)
     c = Canvas(
-        960,
+        width,
         350,
         theme,
         fonts=fonts,
-        x0=left,
-        x1=right,
-        panel=False,  # the page shows through; the canvas keeps a panel's space
+        x0=0,
+        x1=width,
+        panel=False,  # the page shows through
         title="From why to how",
         desc="A graph without text runs from left to right: a ring for the manifesto, rounded "
         "cards for requirements and squares for implementation, colored along a spectrum "
@@ -682,15 +698,14 @@ def why_how(theme: dict, fonts: dict) -> str:
         "left end and how at its right end. Heavier lines trace one square on the right back "
         "through its cards, one of which has two parents, to the ring.",
     )
-    for part in pictogram(theme, theme["line"], **WHY_HOW, cutouts=True):
+    for part in pictogram(theme, theme["line"], columns, **WHY_HOW, cutouts=True):
         c.add(part)
-    c.add(
-        f'<rect x="{left}" y="{bar}" width="{right - left}" height="6" rx="3" '
-        'fill="url(#spectrum)"/>'
-    )
-    stops = theme["stops"]
-    c.text("why", left, baseline, size, stops[0][1], "title", slant=SLANT)
-    c.text("how", right, baseline, size, stops[-1][1], "title", "end", SLANT)
+    c.add(f'<rect x="0" y="{bar}" width="{width}" height="6" rx="3" fill="url(#spectrum)"/>')
+    font, stops = fonts["title"], theme["stops"]
+    why = -font.ink("why", size, SLANT)[0]
+    how = width - font.ink("how", size, SLANT)[1]
+    c.text("why", why, baseline, size, stops[0][1], "title", slant=SLANT)
+    c.text("how", how, baseline, size, stops[-1][1], "title", slant=SLANT)
     return c.svg()
 
 
