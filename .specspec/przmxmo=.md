@@ -54,7 +54,7 @@ and archive semantics, then writes artifact digests and a manifest.
 README.md opens with the tagline lockup, a headline, the why-to-how pictogram, small editor screenshots and a table of contents, says in How specspec works what using specspec changes in a project, gives a quick start, then explains both spectra with figures and screenshots in terms of the product and its artifacts, with the planning app as one example;
 the editor guide in vscode/README.md, CONTRIBUTING.md and CHANGELOG.md cover editor
 use, development and releases, and release notes.
-The original supplied artwork and local experiments are preserved. The two tagline lockups are the final light/dark logo SVGs with the tagline drawn by the brand builder's outlined-text helper at its lockup position and rendered by resvg at 2x; identity.sha256.json records their digests and how they were made.
+The original supplied artwork and local experiments are preserved. The two tagline lockups are the final light/dark logo SVGs with the tagline drawn by the brand builder's outlined-text helper at its lockup position and rendered by resvg at 2x; identity.sha256.json records their digests and how they were made. The light lockup fills the first spec and the tagline with #44577F.
 
 Fresh isolated uv-tool installs from both wheel and source distribution exercise
 Unicode, physical EOL replacement, raw versus logical readings, generated instructions
