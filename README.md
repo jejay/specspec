@@ -14,9 +14,15 @@ This enables you to
   * save tokens by having your agent easily understand the consequences of changing the specification.
 
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-dark.svg">
+  <img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-light.svg" alt="A small graph without text runs from a ring on the left through rounded cards to squares on the right, above a color band labeled why at its left end and how at its right end. Heavier lines trace one square back through its cards to the ring.">
+</picture>
+
 <a href="#what-you-work-with-the-graph-in-vs-code-and-in-a-desktop-app"><img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/editor-vscode-small.png" alt="The specspec graph in VS Code, seen from far above." height="190"></a>
 <a href="#what-you-work-with-the-graph-in-vs-code-and-in-a-desktop-app"><img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/editor-desktop-small.png" alt="The specspec desktop app comparing two revisions of a graph." height="190"></a>
 
+- [How specspec works](#how-specspec-works)
 - [Quick start](#quick-start)
 - The idea: [the problem](#the-problem-your-intent-and-the-agents-suggestions-merge-into-one-plan),
   [the graph](#the-specification-is-a-graph-from-intention-to-conclusion),
@@ -29,11 +35,38 @@ This enables you to
 - [Example](#example-a-planning-app-that-changed-direction-twice),
   [status and limits](#status-and-limits), [guides](#guides)
 
+## How specspec works
+
+specspec adds two things to your repository. Both are plain text, and Git versions them
+with the rest of your project:
+
+```text
+your-project/
+├── .specspec/         the graph: one short Markdown file per node
+│   └── TZ971GA=.md    the manifesto, which says what the project is for
+├── AGENTS.md          the guide that teaches your agent to work with the graph
+└── …                  your own files, as they are
+```
+
+`specspec init` writes both and sets up Git if the folder has none. With the guide, your
+agent plans in the graph before it builds, records the conclusions it draws for you,
+keeps graph and product in sync and reports what it decided and what is uncertain. It
+reads and changes the graph through the `specspec` command line, and the
+[graph editors](#install-the-graph-editors), where you read and edit the graph yourself,
+run the same command.
+
+If you already have instructions for your agent, `init` adds the guide to them. It
+appends to your `AGENTS.md`, or to your `CLAUDE.md` when you have no `AGENTS.md`. When
+you have both, it appends the line `@AGENTS.md` to `CLAUDE.md`, because Claude Code
+reads `AGENTS.md` only in projects without a `CLAUDE.md`. A symlinked instructions file
+gets the guide in the file it points to. If your agent reads yet another file, point it
+to the one with the guide.
+
 ## Quick start
 
-You need Python 3.11+ and Git. Install the command-line tool, which your agent and the
-graph editors run, from [PyPI](https://pypi.org/project/specspec/) and describe your
-project in a sentence or two:
+You need Python 3.11+ and Git. Install the command-line tool from
+[PyPI](https://pypi.org/project/specspec/) and describe your project in a sentence or
+two:
 
 ```sh
 uv tool install specspec    # or: pipx install specspec
@@ -42,17 +75,7 @@ specspec init -m "# Help a small team agree on a plan" -m "Everyone sees the sam
 ```
 
 Then start your coding agent in the project and tell it what you want, as you would
-anyway. Any agent that can run shell commands works. `init` wrote a guide to `AGENTS.md`
-that teaches it the rest: it plans in the graph before it builds, records the
-conclusions it draws for you, keeps graph and product in sync and reports what it
-decided and what is uncertain. `init` also sets up Git if the folder has none.
-
-If you already have instructions for your agent, `init` adds the guide to them. It
-appends to your `AGENTS.md`, or to your `CLAUDE.md` when you have no `AGENTS.md`. When
-you have both, it appends the line `@AGENTS.md` to `CLAUDE.md`, because Claude Code
-reads `AGENTS.md` only in projects without a `CLAUDE.md`. A symlinked instructions file
-gets the guide in the file it points to. If your agent reads yet another file, point it
-to the one with the guide.
+anyway. Any agent that can run shell commands works.
 
 You can leave it at that. When you want more control, open the graph in
 [a graph editor](#install-the-graph-editors): look at it from as far above as you like,

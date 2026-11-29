@@ -10,6 +10,7 @@ lettering without loading fonts. Run with any Python that has fontTools:
 By default Manrope comes from the sibling specspec-branding workspace's final
 brand kit. Colors follow the selected Spectrum flow identity; node shapes follow
 the graph editor (circle manifesto, rounded requirement, square implementation).
+The pictogram of the opening figure is also drawn by tools/social_preview.py.
 """
 
 from __future__ import annotations
@@ -218,12 +219,13 @@ class Face:
     def width(self, text: str, size: float) -> float:
         return list(self._advances(text, size))[-1][1]
 
-    def path(self, text: str, x: float, baseline: float, size: float) -> str:
+    def path(self, text: str, x: float, baseline: float, size: float, slant: float = 0.0) -> str:
+        """Outlined text; a slant leans the glyphs to the right around the baseline."""
         scale = size / self.upm
         pen = RelativePathPen(self.glyphs)
         for name, offset in self._advances(text, size):
             if name is not None:
-                transform = (scale, 0, 0, -scale, x + offset, baseline)
+                transform = (scale, 0, scale * slant, -scale, x + offset, baseline)
                 self.glyphs[name].draw(TransformPen(pen, transform))
         return "".join(pen.commands)
 
@@ -269,6 +271,14 @@ def mix(a: str, b: str, t: float) -> str:
     return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(ca, cb, strict=True))
 
 
+def spectrum_color(stops: list[tuple[float, str]], t: float) -> str:
+    """The color at position t, from 0 to 1, of a list of spectrum stops."""
+    for (o1, c1), (o2, c2) in zip(stops, stops[1:], strict=False):
+        if t <= o2:
+            return mix(c1, c2, (t - o1) / (o2 - o1))
+    return stops[-1][1]
+
+
 @dataclass
 class Canvas:
     width: int
@@ -283,21 +293,17 @@ class Canvas:
 
     def spectrum_at(self, x: float) -> str:
         """The brand spectrum color at horizontal position x."""
-        stops = self.theme["stops"]
         t = min(1.0, max(0.0, (x - self.x0) / (self.x1 - self.x0)))
-        for (o1, c1), (o2, c2) in zip(stops, stops[1:], strict=False):
-            if t <= o2:
-                return mix(c1, c2, (t - o1) / (o2 - o1))
-        return stops[-1][1]
+        return spectrum_color(self.theme["stops"], t)
 
     def add(self, svg: str) -> None:
         self.parts.append(svg)
 
-    def text(self, value, x, y, size, fill, weight="body", anchor="start") -> float:
+    def text(self, value, x, y, size, fill, weight="body", anchor="start", slant=0.0) -> float:
         font = self.fonts[weight]
         width = font.width(value, size)
         x -= {"start": 0, "middle": width / 2, "end": width}[anchor]
-        self.add(f'<path fill="{fill}" d="{font.path(value, x, y, size)}"/>')
+        self.add(f'<path fill="{fill}" d="{font.path(value, x, y, size, slant)}"/>')
         return width
 
     def wrap(self, value: str, size: float, width: float) -> list[str]:
@@ -439,6 +445,124 @@ def rounded_polygon(points: list[tuple[float, float]], radius: float) -> str:
     return "".join(out) + "Z"
 
 
+# the pictogram ------------------------------------------------------------------
+
+SLANT = math.tan(math.radians(10))  # Manrope has no italic; italics are slanted outlines.
+
+# Kind, depth and row of each node. Node d has two parents, and the ancestors of f1
+# run as a diamond from the manifesto to d and straight on to f1.
+PICTOGRAM_NODES = {
+    "root": ("manifesto", 0, 2.4),
+    "a": ("requirement", 1, 1.2),
+    "b": ("requirement", 1, 3.6),
+    "c": ("requirement", 2, 0),
+    "d": ("requirement", 2, 1.8),
+    "e": ("requirement", 2, 4.2),
+    "c1": ("implementation", 3, 0),
+    "f": ("requirement", 3, 1.8),
+    "g": ("requirement", 3, 3.4),
+    "e1": ("implementation", 3, 4.8),
+    "f1": ("implementation", 4, 1.8),
+    "g1": ("implementation", 4, 3.4),
+}
+PICTOGRAM_LINKS = [
+    ("root", "a"),
+    ("root", "b"),
+    ("a", "c"),
+    ("a", "d"),
+    ("b", "d"),
+    ("b", "e"),
+    ("c", "c1"),
+    ("d", "f"),
+    ("e", "g"),
+    ("e", "e1"),
+    ("f", "f1"),
+    ("g", "g1"),
+]
+PICTOGRAM_FOCUS = "f1"
+# Clean spectrum stops per kind and depth instead of in-between mixtures.
+PICTOGRAM_STOPS = {
+    ("manifesto", 0): 0,
+    ("requirement", 1): 0.24,
+    ("requirement", 2): 0.45,
+    ("requirement", 3): 0.64,
+    ("implementation", 3): 0.83,
+    ("implementation", 4): 1,
+}
+
+
+def pictogram(
+    theme: dict,
+    line: str,
+    x: tuple[float, float],
+    y: tuple[float, float],
+    node: float,
+    ring: float,
+    thin: float,
+    heavy: float,
+    gradient: str = "spectrum",
+) -> list[str]:
+    """The idea without words: a graph of shapes that runs from why to how.
+
+    A ring is the manifesto, rounded cards with two lines of text are requirements and
+    squares are implementation, colored by depth. One implementation node is drawn with
+    all its ancestors on heavier lines in the named gradient; the other links take the
+    line color. x and y give the centres of the first and last column and of the top
+    and bottom row. The README's opening figure and the social preview share it.
+    """
+    stops, surface = theme["stops"], theme["bg"]
+    depth = max(d for _, d, _ in PICTOGRAM_NODES.values())
+    rows = max(r for _, _, r in PICTOGRAM_NODES.values())
+    pos = {
+        key: (x[0] + (x[1] - x[0]) * d / depth, y[0] + (y[1] - y[0]) * r / rows)
+        for key, (_, d, r) in PICTOGRAM_NODES.items()
+    }
+    half, outer = node / 2, node / 2 + node / 10
+    chain = {PICTOGRAM_FOCUS}
+    for _ in PICTOGRAM_NODES:
+        chain |= {p for p, q in PICTOGRAM_LINKS if q in chain}
+    parts = []
+    for on_chain in (False, True):
+        stroke = f"url(#{gradient})" if on_chain else line
+        for p, q in PICTOGRAM_LINKS:
+            if (p in chain and q in chain) != on_chain:
+                continue
+            (px, py), (tx, ty) = pos[p], pos[q]
+            tx -= half
+            if PICTOGRAM_NODES[p][0] == "manifesto":
+                angle = math.atan2(ty - py, tx - px) * 0.9
+                sx, sy = px + outer * math.cos(angle), py + outer * math.sin(angle)
+            else:
+                sx, sy = px + half, py
+            dx = (tx - sx) * 0.55
+            parts.append(
+                f'<path d="M{num(sx)} {num(sy)}C{num(sx + dx)} {num(sy)} {num(tx - dx)} '
+                f'{num(ty)} {num(tx)} {num(ty)}" fill="none" stroke="{stroke}" '
+                f'stroke-width="{num(heavy if on_chain else thin)}" stroke-linecap="round"/>'
+            )
+    for key, (kind, d, _) in PICTOGRAM_NODES.items():
+        cx, cy = pos[key]
+        color = spectrum_color(stops, PICTOGRAM_STOPS[(kind, d)])
+        if kind == "manifesto":
+            parts.append(
+                f'<circle cx="{num(cx)}" cy="{num(cy)}" r="{num(outer - ring / 2)}" '
+                f'fill="{surface}" stroke="{color}" stroke-width="{num(ring)}"/>'
+            )
+            continue
+        parts.append(
+            f'<rect x="{num(cx - half)}" y="{num(cy - half)}" width="{num(node)}" '
+            f'height="{num(node)}" rx="{num(node * 0.24 if kind == "requirement" else 0)}" '
+            f'fill="{color}"/>'
+        )
+        if kind == "requirement":  # two lines of text, as on the logo's cards
+            for dy, length in ((-0.16, 0.44), (0.08, 0.31)):
+                parts.append(
+                    f'<rect x="{num(cx - half + node * 0.27)}" y="{num(cy + dy * node)}" '
+                    f'width="{num(node * length)}" height="{num(node * 0.1)}" fill="{surface}"/>'
+                )
+    return parts
+
+
 # the example planning graph ----------------------------------------------------
 
 # Five levels: manifesto, what the team wants, conclusions from it, deeper ones or code, code.
@@ -510,6 +634,36 @@ def draw_planner(c: Canvas, root, nodes, links) -> None:
 
 
 # figures --------------------------------------------------------------------------
+
+WHY_HOW = dict(x=(112, 848), y=(54, 250), node=38, ring=8.5, thin=2.6, heavy=6)
+
+
+def why_how(theme: dict, fonts: dict) -> str:
+    left, right, bar, baseline = 80, 880, 286, 322
+    c = Canvas(
+        960,
+        350,
+        theme,
+        fonts=fonts,
+        x0=left,
+        x1=right,
+        title="From why to how",
+        desc="A graph without text runs from left to right: a ring for the manifesto, rounded "
+        "cards for requirements and squares for implementation, colored along a spectrum "
+        "from violet to coral. A band in the same colors beneath it is labeled why at its "
+        "left end and how at its right end. Heavier lines trace one square on the right back "
+        "through its cards, one of which has two parents, to the ring.",
+    )
+    for part in pictogram(theme, theme["line"], **WHY_HOW):
+        c.add(part)
+    c.add(
+        f'<rect x="{left}" y="{bar}" width="{right - left}" height="6" rx="3" '
+        'fill="url(#spectrum)"/>'
+    )
+    stops = theme["stops"]
+    c.text("why", left, baseline, 21, stops[0][1], "title", slant=SLANT)
+    c.text("how", right, baseline, 21, stops[-1][1], "title", "end", SLANT)
+    return c.svg()
 
 
 def spectrum(theme: dict, fonts: dict) -> str:
@@ -681,7 +835,7 @@ def revise(theme: dict, fonts: dict) -> str:
     return c.svg()
 
 
-FIGURES = {"spectrum": spectrum, "revise": revise, "direct": direct}
+FIGURES = {"why-how": why_how, "spectrum": spectrum, "revise": revise, "direct": direct}
 
 
 def main() -> None:
