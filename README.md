@@ -17,6 +17,7 @@ This enables you to
   * decide at which level of abstraction and depth you want to delegate for any part of the specification,
   * break out of *local specification optima* or *specification monkey patching* and instead zoom to the correct abstraction level,
   * estimate the consequences of changing the specification quickly,
+  * track the history of your intentions,
   * save tokens by having your agent easily understand the consequences of changing the specification.
 
 
