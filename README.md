@@ -40,30 +40,42 @@ This enables you to
 
 ## How specspec works
 
-specspec adds two things to your repository. Both are plain text, and Git versions them
-with the rest of your project:
+With specspec, your specification is a graph of Markdown files in your repository. Your
+coding agent works on it with a guide and the `specspec` command. A project then looks
+like this:
 
 ```text
 your-project/
-├── .specspec/         the graph: one short Markdown file per node
-│   └── TZ971GA=.md    the manifesto, which says what the project is for
-├── AGENTS.md          the guide that teaches your agent to work with the graph
+├── .specspec/         the graph: one Markdown file per node
+│   ├── TZ971GA=.md    manifesto: what the project is for
+│   ├── rrvyriU=.md    requirement: parents TZ971GA=
+│   ├── k3Ui0aQ=.md    requirement: parents rrvyriU=
+│   └── Wm3ZtC8=.md    implementation: parents k3Ui0aQ=, sources timeline.ts 12–80
+├── AGENTS.md          the guide: instructions for your coding agent
 └── …                  your own files, as they are
 ```
 
-`specspec init` writes both and sets up Git if the folder has none. With the guide, your
-agent plans in the graph before it builds, records the conclusions it draws for you,
-keeps graph and product in sync and reports what it decided and what is uncertain. It
-reads and changes the graph through the `specspec` command line, and the
-[graph editors](#install-the-graph-editors), where you read and edit the graph yourself,
-run the same command.
+The graph consists of the files in `.specspec/` alone. Each node file names its
+`parents`, the nodes it is concluded from, in a few lines of YAML above its Markdown
+text. An implementation node also names `sources`, the files or line ranges that realize
+its parents. So every linked line of your product leads up to the manifesto, and every
+node leads down to the files beneath it.
 
-If you already have instructions for your agent, `init` adds the guide to them. It
-appends to your `AGENTS.md`, or to your `CLAUDE.md` when you have no `AGENTS.md`. When
-you have both, it appends the line `@AGENTS.md` to `CLAUDE.md`, because Claude Code
-reads `AGENTS.md` only in projects without a `CLAUDE.md`. A symlinked instructions file
-gets the guide in the file it points to. If your agent reads yet another file, point it
-to the one with the guide.
+The guide explains the graph to your agent, and how to work on it with you. You can plan
+in tandem: you and the agent talk a change through, and nothing is written until you ask
+for it. Or you only say what to build, and the agent plans in the graph by itself as it
+builds, so the graph documents what it concluded.
+
+The `specspec` command is installed once on your machine. Your agent reads and edits the
+graph through it, and the [graph editors](#install-the-graph-editors), where you read
+and edit the graph yourself, run it too. `specspec diff` lists the nodes that two commits
+differ in, and `specspec check --sources` fails when a node has no path to the manifesto,
+a linked file is gone or a linked line range was edited.
+
+`specspec init` creates `.specspec/` with the manifesto and adds the guide to your
+`AGENTS.md` or `CLAUDE.md`, or to a new `AGENTS.md`. It sets up Git if the project has
+no repository yet. Your own files stay as they are, and `specspec` never stages or
+commits.
 
 ## Quick start
 
