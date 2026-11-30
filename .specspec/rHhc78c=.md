@@ -6,4 +6,4 @@ parents:
 ---
 # Tell a reader what using specspec changes in their project
 
-Before they try specspec, a reader learns in a few sentences what it adds to their project and repository, how their agent works with it, and that their own files stay as they are.
+Before they try specspec, a reader learns quickly and in technical terms what specspec does in their project and repository and what follows from using it: what it adds, how their agent works with it, and that their own files stay as they are.
