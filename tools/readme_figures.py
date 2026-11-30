@@ -674,18 +674,19 @@ def draw_planner(c: Canvas, root, nodes, links) -> None:
 
 # figures --------------------------------------------------------------------------
 
-WHY_HOW = dict(y=(54, 250), node=38, ring=8.5, thin=2.6, heavy=6)
+WHY_HOW = dict(y=(65, 211), node=32, ring=7.2, thin=2.3, heavy=5.2)
 
 
 def why_how(theme: dict, fonts: dict) -> str:
-    # The ring, the last squares, the band and both labels reach the canvas edges, so
-    # the figure lines up with what the README shows above and below it at its width.
-    width, bar, baseline, size = 960, 286, 325, 25
+    # The ring, the last squares, the band and both labels reach the canvas edges. The
+    # README shows the figure 315 px wide, centred on one line with the logo: the blank
+    # space above the top row puts the ring on the centre line of the wordmark's letters.
+    width, bar, baseline, size = 560, 243, 281, 26
     node = WHY_HOW["node"]
     columns = (node / 2 + node / 10, width - node / 2)
     c = Canvas(
         width,
-        350,
+        295,
         theme,
         fonts=fonts,
         x0=0,

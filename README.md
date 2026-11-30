@@ -1,7 +1,13 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jejay/specspec/main/branding/specspec-logo-tagline-dark.png">
-  <img src="https://raw.githubusercontent.com/jejay/specspec/main/branding/specspec-logo-tagline-light.png" alt="specspec — Specification is on the spectrum now" width="640">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jejay/specspec/main/branding/specspec-logo-tagline-dark.png">
+    <img src="https://raw.githubusercontent.com/jejay/specspec/main/branding/specspec-logo-tagline-light.png" alt="specspec — Specification is on the spectrum now" width="482" align="middle">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-dark.svg">
+    <img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-light.svg" alt="A small graph without text runs from a ring on the left through rounded cards to squares on the right, above a color band labeled why at its left end and how at its right end. Heavier lines trace one square back through its cards to the ring." width="315" align="middle">
+  </picture>
+</p>
 
 # The Missing *Why* in Your Specification
 
@@ -14,12 +20,6 @@ This enables you to
   * save tokens by having your agent easily understand the consequences of changing the specification.
 
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-dark.svg">
-    <img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/why-how-light.svg" alt="A small graph without text runs from a ring on the left through rounded cards to squares on the right, above a color band labeled why at its left end and how at its right end. Heavier lines trace one square back through its cards to the ring." width="98.9%">
-  </picture>
-</p>
 <p align="center">
   <a href="#what-you-work-with-the-graph-in-vs-code-and-in-a-desktop-app"><img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/editor-vscode-small.png" alt="The specspec graph in VS Code, seen from far above." width="50%"></a>
   <a href="#what-you-work-with-the-graph-in-vs-code-and-in-a-desktop-app"><img src="https://raw.githubusercontent.com/jejay/specspec/main/docs/images/editor-desktop-small.png" alt="The specspec desktop app comparing two revisions of a graph." width="48.4%"></a>

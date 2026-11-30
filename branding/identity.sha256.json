@@ -24,11 +24,11 @@
     "sha256": "7ae42992c46e66fdd8fb6f8260b85fc490f92874f1d5eb675ff82f857b888950"
   },
   "specspec-logo-tagline-light.png": {
-    "source": "final/logos/specspec-logo-light.svg with the tagline 'Specification is on the spectrum now' in the lockup geometry of tools/build_final_brand.py, rendered by resvg --skip-system-fonts -z 2",
-    "sha256": "7f2e479f1f96d4a181ba70d58a14b09ace7188bf8dd0b332bb3478d75ec648e5"
+    "source": "final/logos/specspec-logo-light.svg with the tagline 'Specification is on the spectrum now' in the lockup geometry of tools/build_final_brand.py, viewed at 66 11 894 246 (the artwork with blank space of 22 units above, 88 to the right and 26 beneath), rendered by resvg --skip-system-fonts -z 2",
+    "sha256": "adc52c84ca63049e5ba3b03ef22a1f0050a09fe539f2ffffb56d695314b3ea32"
   },
   "specspec-logo-tagline-dark.png": {
-    "source": "final/logos/specspec-logo-dark.svg with the tagline 'Specification is on the spectrum now' in the lockup geometry of tools/build_final_brand.py, rendered by resvg --skip-system-fonts -z 2",
-    "sha256": "c32f4a05d44162c6c65cf8351e11d2cd47e4a842d0422799f85c4bb18ea2cf3f"
+    "source": "final/logos/specspec-logo-dark.svg with the tagline 'Specification is on the spectrum now' in the lockup geometry of tools/build_final_brand.py, viewed at 66 11 894 246 (the artwork with blank space of 22 units above, 88 to the right and 26 beneath), rendered by resvg --skip-system-fonts -z 2",
+    "sha256": "c4a0babcb65de4b61c64e8f7c0468d2153fcd325a5da8017437d1f1ac25cd7a7"
   }
 }
