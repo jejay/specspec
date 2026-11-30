@@ -40,9 +40,9 @@ This enables you to
 
 ## How specspec works
 
-With specspec, your specification is a graph of Markdown files in your repository. Your
-coding agent works on it with a guide and the `specspec` command. A project then looks
-like this:
+With specspec, your specification is a graph of Markdown files in the folder
+`.specspec/` of your repository. Your coding agent follows a guide in `AGENTS.md` and
+works on the graph through the `specspec` command. A project then looks like this:
 
 ```text
 your-project/
