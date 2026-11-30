@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.2
+
+A documentation release. The CLI and the editors behave as in 0.1.1; the README is new
+in several places, and PyPI shows the README of the newest release.
+
+**README.** It opens with the logo beside a pictogram of a graph that runs from why to
+how. A section, How specspec works, explains the graph in `.specspec/`, the guide in
+`AGENTS.md` and the `specspec` command, with the file tree of a project. The section on
+the problem tells it on a journey from A to B: the agent settles on a car and mounts
+rail wheels on it when only railway tracks lead to B. The opening list also names
+tracking the history of your intentions.
+
+**Upgrading.** Run `uv tool upgrade specspec` (or `pipx upgrade specspec`). The agent
+guide is the one of 0.1.1, so your projects need no `specspec guide` run.
+
 ## 0.1.1
 
 The CLI on PyPI and the editors on the GitHub release have the same version again. The
