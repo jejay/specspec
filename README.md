@@ -107,16 +107,20 @@ merged into one plan. Some details are there because you need them, others becau
 they were the first idea that worked, and the plan reads the same either way.
 
 That matters once you want to try something else. With an agent, rebuilding an app's
-data model or rewriting a chapter takes minutes. The hard part is knowing what the old one was for, so
-that the new one keeps it.
+data model or rewriting a chapter takes minutes. But the agent treats whatever is in the
+plan as settled, your goals and its own earlier suggestions alike. Say you want to get
+from A to B. The agent asks whether by car or by train, and you say car, that is
+probably faster. Then it turns out that only railway tracks lead to B, and the agent
+starts mounting rail wheels on your car. The car is in the plan, after all.
 
-It also decides how closely you can follow the work. A plan that mixes goals with
-details has no good place to stop reading: you go through all of it or you take it on
-trust. Most projects need something in between, close attention to a few parts and a
-rough idea of the rest.
+specspec tracks this missing *why*. "Go by car" is a node beneath "Get from A to B", the
+intention it was concluded from. When the car stops fitting, you and your agent look one
+node up, where the train is another conclusion, and you see what hung on the car and has
+to be looked at again.
 
-specspec keeps the plan in the repository as a graph, next to the files it describes, ordered from
-what you want to how it gets done.
+You also choose how much you settle yourself: decide between car and train and leave the
+route to the agent, or say only where you want to go. What the agent concludes is a node
+beneath your intention, where you can read and replace it.
 
 ## The specification is a graph from intention to conclusion
 
